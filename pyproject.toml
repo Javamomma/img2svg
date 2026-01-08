@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "img2svg"
+version = "0.1.0"
+description = "Convert raster images to SVG using Potrace"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "typer>=0.9.0",
+    "flask>=3.0.0",
+    "potracer>=0.0.3",
+]
+
+[project.scripts]
+img2svg = "img2svg.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
